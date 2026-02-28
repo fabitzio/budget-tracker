@@ -5,19 +5,30 @@ solde=0
 
 def ajouter_revenu():
   global solde
-  montant=int(input("Veuillez saisir un montant: "))
-  description=input("Désignez le type de revenu (salaire, freelance,dividende,...)")
-  dico={"type": "revenu", "montant": montant, "description": description}
-  transactions.append(dico)
-  solde+=montant
+  while True:
+    montant=int(input("Veuillez saisir un montant: "))
+    if montant<=0:
+      print("erreur de saisie")
+    else:
+      description=input("Désignez le type de revenu (salaire, freelance,dividende,...)")
+      dico={"type": "revenu", "montant": montant, "description": description}
+      transactions.append(dico)
+      solde+=montant
+      break
   
 def ajouter_depense():
   global solde
-  montant=int(input("Veuillez saisir une dépense: "))
-  description=input("Saisissez le type de dépense: ")
-  dico={'type': 'depense', "montant": montant, 'description': description}
-  transactions.append(dico)
-  solde-=montant
+  while True: 
+    montant=int(input("Veuillez saisir une dépense: "))
+    if montant<=0:
+      print('Saisie invalide')
+    
+    else: 
+      description=input("Saisissez le type de dépense: ")
+      dico={'type': 'depense', "montant": montant, 'description': description}
+      transactions.append(dico)
+      solde-=montant
+      break
 
 def afficher_solde():
   print(f"Votre solde est de : {solde} euros")
@@ -35,6 +46,11 @@ def charger():
     data=json.load(f)
   return data
 
+def reinitialiser():
+  global solde
+  solde=0
+  transactions.clear()
+
 def afficher_menu():
   print("""
 === Budget Tracker===
@@ -42,6 +58,7 @@ def afficher_menu():
 2. Ajouter une dépense
 3. Voir mon solde
 4. Quitter
+5. Supprimer toutes les transactions
 """)
 afficher_menu()
 try: 
@@ -69,8 +86,11 @@ while True:
         case 4:
           print("Au revoir ! ")
           break
+        case 5:
+          reinitialiser()
+          sauvegarder()
         case _:
-          print('Saisie invalide, vous devez choisir un chiffre entre 1 et 4')
+          print('Saisie invalide, vous devez choisir un chiffre entre 1 et 5')
   except ValueError:
     print("Erreur: veuillez saisir un nombre entre 1 et 4")
     continue
